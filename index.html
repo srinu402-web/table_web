@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablecraft — Master Your Times Tables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+<div class="wrap">
+  <header>
+    <div class="kicker">Practice · Memorize · Master</div>
+    <h1>Table<span class="x">×</span>craft</h1>
+    <p class="sub">A calmer way to learn your times tables — study the grid, flip through flashcards, then test yourself.</p>
+  </header>
+
+  <nav>
+    <button class="tab active" data-panel="learn">Learn</button>
+    <button class="tab" data-panel="cards">Flashcards</button>
+    <button class="tab" data-panel="quiz">Quiz</button>
+  </nav>
+
+  <!-- LEARN -->
+  <section class="panel show" id="learn">
+    <div class="picker" id="picker"></div>
+    <div style="text-align:center;margin-bottom:22px">
+      <button class="btn ghost" id="randToggle">🎲 Random order: OFF</button>
+    </div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="panel" id="cards">
+    <div class="stage">
+      <p class="progress" id="cardProg">Card 1 of 12</p>
+      <div class="card" id="card">
+        <div class="inner">
+          <div class="face front"><div class="q" id="cardQ">7 × 8</div><div class="hint">Tap to reveal</div></div>
+          <div class="face back"><div class="a" id="cardA">56</div></div>
+        </div>
+      </div>
+      <div class="deck-ctrl">
+        <button class="btn ghost" id="prevCard">‹ Prev</button>
+        <button class="btn" id="shuffleCard">Shuffle</button>
+        <button class="btn ghost" id="nextCard">Next ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="quiz">
+    <div class="quiz" id="quizArea"></div>
+  </section>
+
+  <footer>Built for steady, confident learning ✦ 1 through 20</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
