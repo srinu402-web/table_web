@@ -7,6 +7,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
   t.classList.add('active');
   document.getElementById(t.dataset.panel).classList.add('show');
   if(t.dataset.panel==='quiz') startQuiz();
+  if(t.dataset.panel==='typeit') startTypeIt();
 }));
 
 /* ---------- LEARN ---------- */
@@ -136,4 +137,71 @@ function shuffle(arr){
   const a=[...arr];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
+}
+
+/* ---------- TYPE IT QUIZ ---------- */
+const typeItArea=document.getElementById('typeItArea');
+let tiList,tiPos,tiScore,tiStreak,tiBest;
+function buildTypeItDeck(){
+  let d=[];
+  for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)d.push([a,b]);
+  return shuffle(d);
+}
+function startTypeIt(){
+  tiList=buildTypeItDeck();
+  tiPos=0;tiScore=0;tiStreak=0;tiBest=0;
+  renderTypeItQ();
+}
+function renderTypeItQ(){
+  if(tiPos>=tiList.length){renderTypeItResult();return;}
+  const[a,b]=tiList[tiPos];
+  typeItArea.innerHTML=`
+    <div class="scorebar">
+      <span>Q <b>${tiPos+1}</b>/${tiList.length}</span>
+      <span>Score <b>${tiScore}</b></span>
+      <span>Streak <b>${tiStreak}🔥</b></span>
+    </div>
+    <div class="qbox">
+      <div class="prompt">${a} × ${b} = ?</div>
+      <div class="meta">Type your answer</div>
+    </div>
+    <div class="type-input-wrap">
+      <input class="type-input" id="typeAns" type="number" min="1" max="1000" placeholder="?" autocomplete="off" autofocus>
+      <button class="btn" id="typeSubmit">Check ›</button>
+    </div>
+    <div class="type-feedback" id="typeFeedback"></div>`;
+  const inp=document.getElementById('typeAns');
+  const sub=document.getElementById('typeSubmit');
+  inp.focus();
+  function submit(){
+    const val=parseInt(inp.value.trim(),10);
+    if(isNaN(val))return;
+    const correct=a*b;
+    const fb=document.getElementById('typeFeedback');
+    if(val===correct){
+      tiScore++;tiStreak++;tiBest=Math.max(tiBest,tiStreak);
+      inp.classList.add('ti-right');
+      fb.innerHTML=`<span class="ti-ok">✓ Correct!</span>`;
+    }else{
+      tiStreak=0;
+      inp.classList.add('ti-wrong');
+      fb.innerHTML=`<span class="ti-bad">✗ Answer is <b>${correct}</b></span>`;
+    }
+    inp.disabled=true;sub.disabled=true;
+    setTimeout(()=>{tiPos++;renderTypeItQ();},900);
+  }
+  sub.onclick=submit;
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')submit();});
+}
+function renderTypeItResult(){
+  const pct=Math.round(tiScore/tiList.length*100);
+  let msg=pct===100?'Flawless!':pct>=80?'Sharp work':pct>=50?'Getting there':'Keep practicing';
+  typeItArea.innerHTML=`
+    <div class="result">
+      <div class="big">${tiScore}/${tiList.length}</div>
+      <div class="label">${msg} · ${pct}%</div>
+      <div class="streak">Best streak: ${tiBest} 🔥</div>
+      <div style="margin-top:28px"><button class="btn" id="tiAgain">Play again</button></div>
+    </div>`;
+  document.getElementById('tiAgain').onclick=startTypeIt;
 }

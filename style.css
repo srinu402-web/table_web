@@ -118,3 +118,24 @@ footer{text-align:center;padding:50px 0 40px;font-family:'Space Mono',monospace;
   font-size:.72rem;letter-spacing:.14em;color:#a08a6e;text-transform:uppercase}
 .opts.locked .opt{pointer-events:none;opacity:.55}
 .opts.locked .opt.right,.opts.locked .opt.wrong{opacity:1}
+
+/* Type It Quiz */
+.typeit-wrap{max-width:420px;margin:0 auto;text-align:center}
+.type-input-wrap{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:16px}
+.type-input{
+  font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;
+  width:130px;padding:14px 16px;text-align:center;
+  border:2.5px solid var(--ink);border-radius:14px;
+  background:#fffdf6;color:var(--ink);
+  outline:none;transition:border-color .16s,box-shadow .16s;
+  -moz-appearance:textfield;
+}
+.type-input::-webkit-inner-spin-button,.type-input::-webkit-outer-spin-button{-webkit-appearance:none}
+.type-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,107,99,.18)}
+.type-input.ti-right{border-color:var(--teal);background:#e6f4f2;color:var(--teal)}
+.type-input.ti-wrong{border-color:var(--terra);background:#faeae5;color:var(--terra-deep);animation:shake .3s}
+.type-input:disabled{opacity:1}
+.type-feedback{min-height:32px;font-family:'Space Mono',monospace;font-size:.9rem;font-weight:700;letter-spacing:.06em}
+.ti-ok{color:var(--teal)}
+.ti-bad{color:var(--terra-deep)}
+.ti-bad b{color:var(--ink)}
