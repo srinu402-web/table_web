@@ -23,6 +23,8 @@
     <button class="tab" data-panel="cards">Flashcards</button>
     <button class="tab" data-panel="quiz">Quiz</button>
     <button class="tab" data-panel="typeit">Type It</button>
+    <button class="tab" data-panel="powers">Squares &amp; Cubes</button>
+    <button class="tab" data-panel="fill">Fill Blank</button>
   </nav>
 
   <!-- LEARN -->
@@ -54,12 +56,36 @@
 
   <!-- QUIZ -->
   <section class="panel" id="quiz">
+    <div class="modebar" id="quizModes">
+      <button class="mode sel" data-mode="mixed">Mixed 1–20</button>
+      <button class="mode" data-mode="hi">Tables 11–20 × 1–10</button>
+    </div>
     <div class="quiz" id="quizArea"></div>
   </section>
 
   <!-- TYPE IT -->
   <section class="panel" id="typeit">
     <div class="typeit-wrap" id="typeItArea"></div>
+  </section>
+
+  <!-- SQUARES & CUBES -->
+  <section class="panel" id="powers">
+    <div class="modebar" id="powModes">
+      <button class="mode sel" data-pow="2">Squares 1–30</button>
+      <button class="mode" data-pow="3">Cubes 1–20</button>
+    </div>
+    <div class="pow-grid" id="powGrid"></div>
+  </section>
+
+  <!-- FILL IN THE BLANK -->
+  <section class="panel" id="fill">
+    <div class="modebar" id="fillModes">
+      <button class="mode sel" data-kind="mix">Mixed</button>
+      <button class="mode" data-kind="tables">Tables</button>
+      <button class="mode" data-kind="squares">Squares</button>
+      <button class="mode" data-kind="cubes">Cubes</button>
+    </div>
+    <div class="typeit-wrap" id="fillArea"></div>
   </section>
 
   <footer>Built for steady, confident learning ✦ 1 through 20</footer>
