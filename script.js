@@ -72,21 +72,53 @@ showCard();
 
 /* ---------- QUIZ ---------- */
 const quizArea=document.getElementById('quizArea');
+const quizTablePicker=document.getElementById('quizTablePicker');
 let qList,qPos,score,streak,bestStreak;
 let quizMode='mixed';
-/* 'mixed'  -> random a×b with both 1–20
-   'hi'     -> tables 11–20 times a random 1–10 (all 100 combos, random order) */
+let quizTable=11;
+
+/* Build the 11–20 table-picker chips (used by the "Table Wise" mode) */
+for(let n=11;n<=20;n++){
+  const b=document.createElement('button');
+  b.className='chip'+(n===11?' sel':'');
+  b.textContent=n;
+  b.onclick=()=>{
+    quizTable=n;
+    document.querySelectorAll('#quizTablePicker .chip').forEach(c=>c.classList.remove('sel'));
+    b.classList.add('sel');
+    startQuiz();
+  };
+  quizTablePicker.appendChild(b);
+}
+
+/* 'mixed'     -> random a×b with both 1–20
+   'hi'        -> tables 11–20 times a random 1–10 (all 100 combos, random order)
+   'tablewise' -> pick one table (11–20) and quiz just that table × 1–10, shuffled
+   'overall'   -> all tables 11–20 times 1–10 combined together, shuffled (100 questions) */
 function buildQuizDeck(){
   if(quizMode==='hi'){
     let d=[];
-    for(let a=11;a<=20;a++)for(let b=1;b<=10;b++)d.push([a,b]);
+    for(let a=11;a<=20;a++)for(let b=1;b<=10;b++)d.push({prompt:`${a} × ${b}`,correct:a*b});
     return shuffle(d);
   }
-  return shuffle(buildDeck()).slice(0,200);
+  if(quizMode==='tablewise'){
+    let d=[];
+    for(let b=1;b<=10;b++)d.push({prompt:`${quizTable} × ${b}`,correct:quizTable*b});
+    return shuffle(d);
+  }
+  if(quizMode==='overall'){
+    let d=[];
+    for(let a=11;a<=20;a++)for(let b=1;b<=10;b++)d.push({prompt:`${a} × ${b}`,correct:a*b});
+    return shuffle(d);
+  }
+  let d=[];
+  for(let a=1;a<=20;a++)for(let b=1;b<=20;b++)d.push({prompt:`${a} × ${b}`,correct:a*b});
+  return shuffle(d).slice(0,200);
 }
 document.querySelectorAll('#quizModes .mode').forEach(m=>m.onclick=()=>{
   quizMode=m.dataset.mode;
   document.querySelectorAll('#quizModes .mode').forEach(x=>x.classList.toggle('sel',x===m));
+  quizTablePicker.style.display=quizMode==='tablewise'?'flex':'none';
   startQuiz();
 });
 function startQuiz(){
@@ -96,8 +128,8 @@ function startQuiz(){
 }
 function renderQuestion(){
   if(qPos>=qList.length){renderResult();return;}
-  const [a,b]=qList[qPos];
-  const correct=a*b;
+  const q=qList[qPos];
+  const correct=q.correct;
   const opts=makeOptions(correct);
   quizArea.innerHTML=`
     <div class="scorebar">
@@ -106,7 +138,7 @@ function renderQuestion(){
       <span>Streak <b>${streak}🔥</b></span>
     </div>
     <div class="qbox">
-      <div class="prompt">${a} × ${b}</div>
+      <div class="prompt">${q.prompt}</div>
       <div class="meta">Choose the answer</div>
     </div>
     <div class="opts" id="opts"></div>`;
